@@ -1,7 +1,7 @@
-Speed Reader 0.2.0 — MAC LOCAL REBUILD
+ọsịsọ 0.2.0 — MAC LOCAL REBUILD
 
 1. Extract the ZIP. Keep all files in the extracted folder.
-2. Open Terminal, type bash followed by a space, drag Install Speed Reader.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
+2. Open Terminal, type bash followed by a space, drag Install ọsịsọ.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
 3. If prompted to install Apple Command Line Tools, complete Apple's installation and run the script again.
 4. The script compiles a native application for your Mac, applies a local ad-hoc signature, and installs it in /Applications (or ~/Applications if needed). Existing app bundles are backed up; saved reading data is not deleted.
 5. If launch fails, run Diagnose Launch.command the same way and share SpeedReader-diagnostic.txt from your Desktop. If compilation fails, share ~/Library/Logs/SpeedReader-install.log.
@@ -12,6 +12,9 @@ Clipboard: the app now has an Edit menu with Command-V support, and the Paste di
 
 Included documentation: CHANGELOG.md (cumulative release history), DOCUMENTATION.md (user and technical guide).
 
-The application retains the existing Speed Reader session path and bundle identifier. This preserves existing saved data; opening a new document intentionally replaces the current saved session. The previous bundle is backed up outside Applications.
+FINDER QUICK ACTION
+The installer also installs Open in ọsịsọ into your user Library/Services. In Finder right-click one PDF, DOCX, DOC, RTF or TXT file and select Quick Actions > Open in ọsịsọ (it may appear under Services). If absent, choose Quick Actions > Customize and enable it, or log out and back in. Open With > ọsịsọ is an alternative. The installer does not change default document apps. See DOCUMENTATION.md for an Automator fallback.
 
-Release validation: browser UI tested with a simulated native bridge; Swift syntax, shell syntax and plist structure checked on Linux. Native compilation, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.
+The renamed application uses the existing Speed Reader session path and bundle identifier. This preserves existing saved data; opening a new document intentionally replaces the current saved session. The previous bundle is backed up outside Applications.
+
+Release validation: browser UI tested with a simulated native bridge; Swift syntax, shell syntax and plist structure checked on Linux. Native compilation, Finder registration, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.

@@ -97,7 +97,7 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         panel.begin { [weak self] result in
             guard let self = self else { return }
             guard result == .OK, let url = panel.url else { self.exportBusy = false; self.send("nativeExport", ["type": "cancelled", "message": "Export cancelled."]); return }
-            self.send("nativeExport", ["type": "working", "message": "Generating audio… Keep Speed Reader open until export finishes."])
+            self.send("nativeExport", ["type": "working", "message": "Generating audio… Keep ọsịsọ open until export finishes."])
             DispatchQueue.global(qos: .utility).async { [weak self] in
                 let fm = FileManager.default
                 let tmp = fm.temporaryDirectory.appendingPathComponent("SpeedReader-" + UUID().uuidString, isDirectory: true)
@@ -106,7 +106,7 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
                     let process = Process(); process.executableURL = URL(fileURLWithPath: executable); process.arguments = args
                     let errors = Pipe(); process.standardError = errors; process.standardOutput = FileHandle.nullDevice
                     try process.run(); let data = errors.fileHandleForReading.readDataToEndOfFile(); process.waitUntilExit()
-                    guard process.terminationStatus == 0 else { throw NSError(domain: "Speed Reader", code: 4, userInfo: [NSLocalizedDescriptionKey: String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty ?? "Audio conversion failed. Try System default voice."]) }
+                    guard process.terminationStatus == 0 else { throw NSError(domain: "ọsịsọ", code: 4, userInfo: [NSLocalizedDescriptionKey: String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty ?? "Audio conversion failed. Try System default voice."]) }
                 }
                 do {
                     try fm.createDirectory(at: tmp, withIntermediateDirectories: true, attributes: nil)
@@ -143,7 +143,7 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 880, height: 800), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Speed Reader"
+        window.title = "ọsịsọ"
         window.minSize = NSSize(width: 480, height: 570)
         window.isReleasedWhenClosed = false
         window.contentView = web
@@ -151,7 +151,7 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         menu.addItem(root); root.submenu = sub
         let open = NSMenuItem(title: "Open Document…", action: #selector(chooseDocument), keyEquivalent: "o")
         open.target = self; sub.addItem(open); sub.addItem(.separator())
-        sub.addItem(NSMenuItem(title: "Quit Speed Reader", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        sub.addItem(NSMenuItem(title: "Quit ọsịsọ", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         // Route editing commands to the focused WebKit text editor via the responder chain.
         let editRoot = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
         let edit = NSMenu(title: "Edit")
@@ -165,7 +165,7 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         window.center(); window.makeKeyAndOrderFront(nil)
         NSApplication.shared.activate(ignoringOtherApps: true)
         guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else {
-            let alert = NSAlert(); alert.messageText = "Speed Reader resources are missing."; alert.runModal(); NSApp.terminate(nil); return
+            let alert = NSAlert(); alert.messageText = "ọsịsọ resources are missing."; alert.runModal(); NSApp.terminate(nil); return
         }
         web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
     }
@@ -236,17 +236,17 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
                 let ext = url.pathExtension.lowercased()
                 var pages: [String] = []
                 if ext == "pdf" {
-                    guard let pdf = PDFDocument(url: url), !pdf.isLocked else { throw NSError(domain: "Speed Reader", code: 1, userInfo: [NSLocalizedDescriptionKey: "The PDF could not be opened or is password protected."]) }
+                    guard let pdf = PDFDocument(url: url), !pdf.isLocked else { throw NSError(domain: "ọsịsọ", code: 1, userInfo: [NSLocalizedDescriptionKey: "The PDF could not be opened or is password protected."]) }
                     pages = (0..<pdf.pageCount).map { pdf.page(at: $0)?.string ?? "" }
                 } else if ["docx", "doc", "rtf", "txt"].contains(ext) {
                     let task = Process(); task.executableURL = URL(fileURLWithPath: "/usr/bin/textutil")
                     task.arguments = ["-convert", "txt", "-stdout", "-encoding", "UTF-8", url.path]
                     let pipe = Pipe(); task.standardOutput = pipe; task.standardError = FileHandle.nullDevice
                     try task.run(); let data = pipe.fileHandleForReading.readDataToEndOfFile(); task.waitUntilExit()
-                    guard task.terminationStatus == 0, let text = String(data: data, encoding: .utf8) else { throw NSError(domain: "Speed Reader", code: 2, userInfo: [NSLocalizedDescriptionKey: "The document could not be converted to text."]) }
+                    guard task.terminationStatus == 0, let text = String(data: data, encoding: .utf8) else { throw NSError(domain: "ọsịsọ", code: 2, userInfo: [NSLocalizedDescriptionKey: "The document could not be converted to text."]) }
                     pages = [text]
                 }
-                guard pages.contains(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { throw NSError(domain: "Speed Reader", code: 3, userInfo: [NSLocalizedDescriptionKey: "No readable text found. Scanned PDFs require OCR, which is not supported yet."]) }
+                guard pages.contains(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { throw NSError(domain: "ọsịsọ", code: 3, userInfo: [NSLocalizedDescriptionKey: "No readable text found. Scanned PDFs require OCR, which is not supported yet."]) }
                 let payload: [String: Any] = ["name": url.lastPathComponent, "format": ext, "pages": pages]
                 DispatchQueue.main.async { guard let self = self, self.importGeneration == generation else { return }; if self.ready { self.send("nativeImport", payload) } else { self.pending.append(payload) } }
             } catch { DispatchQueue.main.async { guard let self = self, self.importGeneration == generation else { return }; self.send("nativeError", ["message": error.localizedDescription]) } }

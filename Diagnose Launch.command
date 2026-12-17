@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
 log="$HOME/Desktop/SpeedReader-diagnostic.txt"
-app='/Applications/Speed Reader.app'
-[[ -d "$HOME/Applications/Speed Reader.app" ]] && app="$HOME/Applications/Speed Reader.app"
+app='/Applications/ọsịsọ.app'
+[[ -d "$HOME/Applications/ọsịsọ.app" ]] && app="$HOME/Applications/ọsịsọ.app"
 {
   /usr/bin/sw_vers; /usr/bin/uname -m
   echo "Application: $app"

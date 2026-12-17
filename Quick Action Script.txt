@@ -1,0 +1,12 @@
+#!/bin/bash
+app="/Applications/ọsịsọ.app"
+[[ -d "$HOME/Applications/ọsịsọ.app" ]] && app="$HOME/Applications/ọsịsọ.app"
+if [[ ! -d "$app" ]]; then echo 'ọsịsọ is not installed.' >&2; exit 1; fi
+if [[ "$#" -ne 1 ]]; then echo 'Select one document at a time.' >&2; exit 1; fi
+for file in "$@"; do
+  [[ -f "$file" ]] || { echo 'Select a readable document.' >&2; exit 1; }
+  case "${file##*.}" in
+    [pP][dD][fF]|[dD][oO][cC]|[dD][oO][cC][xX]|[tT][xX][tT]|[rR][tT][fF]) /usr/bin/open -a "$app" "$file" ;;
+    *) echo 'Choose a PDF, Word, RTF or TXT file.' >&2; exit 1 ;;
+  esac
+done

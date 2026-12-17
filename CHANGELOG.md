@@ -1,11 +1,13 @@
-# Speed Reader — Changelog
+# ọsịsọ — Changelog
 
 ## 0.2.0 — 2026-12-17
+- Renamed the application to ọsịsọ (lowercase and diacritics preserved).
 - Added native text-to-speech with silent reading, Read + Listen, and Listen only modes; synchronized word callbacks, voice selection, independent audio rate and background narration while app remains open.
 - Added whole-document and remaining-text audio export to AIFF and M4A. MP3 is deferred.
-- Preserved existing session path and bundle identifier.
+- Added Finder Quick Action Open in ọsịsọ, plus Open With document association (not the default handler).
+- Added external-file startup handoff after session restoration; preserved existing session path and bundle identifier.
 - Retained clipboard fix, visual modes and navigation. Includes README, cumulative changelog and documentation.
-- Native compile, playback, and export are not yet verified on macOS. Browser interface tested with simulated native callbacks.
+- Native compile, playback, export and Finder integration are not yet verified on macOS. Browser interface tested with simulated native callbacks.
 
 ## 0.1.2 — 2026-12-17
 - Added standard macOS Edit menu (Undo, Cut, Copy, Paste, Select All).
