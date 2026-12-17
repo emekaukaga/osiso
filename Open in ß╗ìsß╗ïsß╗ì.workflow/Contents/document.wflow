@@ -42,7 +42,7 @@
 					<key>COMMAND_STRING</key>
 					<string>#!/bin/bash
 app="/Applications/ọsịsọ.app"
-[[ -d "$HOME/Applications/ọsịsọ.app" ]] &amp;&amp; app="$HOME/Applications/ọsịsọ.app"
+[[ -d "$app" ]] || app="$HOME/Applications/ọsịsọ.app"
 if [[ ! -d "$app" ]]; then echo 'ọsịsọ is not installed.' &gt;&amp;2; exit 1; fi
 if [[ "$#" -ne 1 ]]; then echo 'Select one document at a time.' &gt;&amp;2; exit 1; fi
 for file in "$@"; do
