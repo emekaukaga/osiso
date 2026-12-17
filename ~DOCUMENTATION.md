@@ -1,8 +1,8 @@
 # ọsịsọ — Documentation
-Version 0.2.1 | 2026-12-17 | Development preview
+Version 0.2.2 | 2026-12-17 | Development preview
 
 ## Requirements and distribution
-macOS with Apple Command Line Tools (Swift compiler and Cocoa, WebKit, PDFKit and AVFoundation SDKs). The local build targets the architecture of the Mac running the installer. No minimum macOS version has been independently verified. The package is not Apple-notarized; the installer signs the built application locally. See README.txt for setup and diagnostics.
+macOS with Apple Command Line Tools (Swift compiler and Cocoa, WebKit, PDFKit and AVFoundation SDKs). The local build targets the architecture of the Mac running the installer. No minimum macOS version has been independently verified. The package is not Apple-notarized; the installer signs the built application locally. See ~README.txt for setup and diagnostics.
 
 ## Getting started
 1. Open ọsịsọ from Applications (or ~/Applications if installed there).
@@ -57,3 +57,6 @@ Manual fallback if the bundled workflow does not register: Open Automator, creat
 
 ## Roadmap
 Future: MP3 export, OCR, EPUB, iPhone installable PWA or native app without iTunes, optional cross-device progress. No iPhone build is included.
+
+## Branding
+The app uses the lowercase ọsịsọ wordmark with a red central ị and white outer letters on a rounded charcoal square. AppIcon.icns is the macOS icon resource; AppIcon.png is the high-resolution master. The bundle identifier and session directory remain unchanged.

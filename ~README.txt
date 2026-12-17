@@ -1,4 +1,4 @@
-ọsịsọ 0.2.1 — MAC LOCAL REBUILD
+ọsịsọ 0.2.2 — MAC LOCAL REBUILD
 
 1. Extract the ZIP. Keep all files in the extracted folder.
 2. Open Terminal, type bash followed by a space, drag Install ọsịsọ.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
@@ -10,11 +10,13 @@ This is a development build, not Apple-notarized. No global security settings ne
 
 Clipboard: the app now has an Edit menu with Command-V support, and the Paste dialog includes a Paste from Clipboard button that reads text directly from macOS. Click Open text to load the pasted document. Audio is available in the playback bar; choose Read + Listen or Listen only, then press Play. Use Audio settings for voices and export.
 
-Included documentation: CHANGELOG.md (cumulative release history), DOCUMENTATION.md (user and technical guide).
+Updated icon: the new black rounded-square ọsịsọ wordmark is the installed app icon. AppIcon.png is the high-resolution master. If Finder or the Dock still displays the old icon after installation, quit and relaunch the app; remove and re-add any stale Dock shortcut if necessary.
+
+Included documentation: ~CHANGELOG.md (cumulative release history), ~DOCUMENTATION.md (user and technical guide).
 
 FINDER QUICK ACTION
-The installer also installs Open in ọsịsọ into your user Library/Services. In Finder right-click one PDF, DOCX, DOC, RTF or TXT file and select Quick Actions > Open in ọsịsọ (it may appear under Services). If absent, choose Quick Actions > Customize and enable it, or log out and back in. Open With > ọsịsọ is an alternative. The installer does not change default document apps. See DOCUMENTATION.md for an Automator fallback.
+The installer also installs Open in ọsịsọ into your user Library/Services. In Finder right-click one PDF, DOCX, DOC, RTF or TXT file and select Quick Actions > Open in ọsịsọ (it may appear under Services). If absent, choose Quick Actions > Customize and enable it, or log out and back in. Open With > ọsịsọ is an alternative. The installer does not change default document apps. See ~DOCUMENTATION.md for an Automator fallback.
 
 The renamed application uses the existing Speed Reader session path and bundle identifier. This preserves existing saved data; opening a new document intentionally replaces the current saved session. The previous bundle is backed up outside Applications.
 
-Release validation: browser UI tested with a simulated native bridge; Swift syntax, shell syntax and plist structure checked on Linux. Native compilation, Finder registration, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.
+Release validation: this icon-only update preserves the previously tested interface and native source. New icon representations, install script syntax, plist metadata and archive contents checked on Linux. Native compilation, Finder registration, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.

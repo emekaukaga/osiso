@@ -18,7 +18,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/ọsịsọ.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/Info.plist"
-cp index.html AppIcon.icns README.txt CHANGELOG.md DOCUMENTATION.md "Quick Action Script.txt" "$app/Contents/Resources/"
+cp index.html AppIcon.icns AppIcon.png "./~README.txt" "./~CHANGELOG.md" "./~DOCUMENTATION.md" "Quick Action Script.txt" "$app/Contents/Resources/"
 echo 'Compiling native macOS application…'
 /usr/bin/xcrun swiftc -swift-version 5 -O -framework Cocoa -framework WebKit -framework PDFKit -framework AVFoundation main.swift -o "$app/Contents/MacOS/SpeedReader"
 /usr/bin/codesign --force --sign - "$app"
