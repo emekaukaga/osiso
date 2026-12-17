@@ -9,3 +9,5 @@ SPEED READER 0.1.2 — MAC LOCAL REBUILD
 This is a development build, not Apple-notarized. No global security settings need to be changed. The Swift host is supplied as source; compilation and macOS launch have not been verified on an actual Mac by the author. The included index.html is the updated reading interface, and can be opened separately for a paste-text-only fallback if desired.
 
 Paste fix: the app now has an Edit menu with Command-V support, and the Paste dialog includes a Paste from Clipboard button that reads text directly from macOS. Click Open text to load the pasted document. Audio is not included in this release.
+
+Included documentation: CHANGELOG.md (cumulative release history), DOCUMENTATION.md (user and technical guide).
