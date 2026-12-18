@@ -1,4 +1,4 @@
-ọsịsọ 0.2.3 — MAC LOCAL REBUILD
+ọsịsọ 0.2.4 — MAC LOCAL REBUILD
 
 1. Extract the ZIP. Keep all files in the extracted folder.
 2. Open Terminal, type bash followed by a space, drag Install ọsịsọ.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
@@ -15,10 +15,12 @@ Updated icon: the new black rounded-square ọsịsọ wordmark is the installed
 Included documentation: ~CHANGELOG.md (cumulative release history), ~DOCUMENTATION.md (user and technical guide).
 
 FINDER QUICK ACTION
-The installer also installs Read in ọsịsọ into your user Library/Services. In Finder right-click one PDF, DOCX, DOC, RTF or TXT file and select Quick Actions > Read in ọsịsọ (it may appear under Services). If absent, choose Quick Actions > Customize and enable Read in ọsịsọ. If the old action remains visible, relaunch Finder (Option-right-click Finder in the Dock, then Relaunch), or log out and back in. Open With > ọsịsọ is an alternative. The installer does not change default document apps. See ~DOCUMENTATION.md for an Automator fallback.
+The main installer automatically invokes the Quick Action installer without a second prompt. It installs Read in ọsịsọ into your user Library/Services, preserving an unchanged workflow in place during upgrades so Finder can retain its enablement. In Finder right-click one PDF, DOCX, DOC, RTF or TXT file and select Quick Actions > Read in ọsịsọ (it may appear under Services). If absent, choose Quick Actions > Customize and enable Read in ọsịsọ. If the old action remains visible, relaunch Finder (Option-right-click Finder in the Dock, then Relaunch), or log out and back in. Open With > ọsịsọ is an alternative. The installer does not change default document apps. See ~DOCUMENTATION.md for an Automator fallback.
 
 The renamed application uses the existing Speed Reader session path and bundle identifier. This preserves existing saved data; opening a new document intentionally replaces the current saved session. The previous bundle is backed up outside Applications.
 
-Release validation: this Finder Quick Action update preserves the previously tested reader source and branding. The workflow metadata, install script syntax, archive contents, simulated app-location fallback and replacement of the old workflow were checked on Linux. Native compilation, Finder registration, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.
+Finder copyright: select ọsịsọ in Applications and press Command-I (Get Info). The app bundle declares © 2026 CKU. All rights reserved.
+
+Release validation: v0.2.4 preserves the user-confirmed v0.2.3 Finder action for Word, PDF and TXT, and leaves the reader source and branding unchanged. Copyright metadata, installer syntax and archive contents have been checked on Linux. Native appearance, compilation and enablement preservation must be confirmed on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.
 
 Quick Action repair only: If ọsịsọ 0.2.1 or later is already installed and opens normally, run Install Read in ọsịsọ Quick Action.command without rebuilding the app. It installs the renamed workflow with Finder Quick Action icon/presentation metadata and moves aside the old workflow. If it cannot locate the app, run the full Install ọsịsọ.command. Native Finder behavior depends on macOS and whether the action is enabled.

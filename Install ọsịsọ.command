@@ -50,7 +50,7 @@ done
 state="$HOME/Library/Application Support/Speed Reader/installed-app-path.txt"
 mkdir -p "$(dirname "$state")"
 printf '%s\n' "$dest" > "$state"
-# Install the Finder Quick Action; retire the old service safely.
+# Automatically install or update the Finder Quick Action. The helper leaves an unchanged workflow in place.
 if ! /bin/bash "./Install Read in ọsịsọ Quick Action.command" --no-prompt; then
   echo "The app installed, but Quick Action setup failed. Run the separate Quick Action installer again."
 fi

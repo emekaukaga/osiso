@@ -10,8 +10,18 @@ name='Read in ọsịsọ.workflow'
 source="$PWD/$name"
 dest="$services/$name"
 old="$services/Open in ọsịsọ.workflow"
-[[ -f "$source/Contents/document.wflow" ]] || { echo 'Keep the workflow next to this installer.' >&2; exit 1; }
-mkdir -p "$services" "$backup"
+[[ -f "$source/Contents/document.wflow" && -f "$source/Contents/Info.plist" ]] || { echo 'Keep the workflow next to this installer.' >&2; exit 1; }
+mkdir -p "$services"
+# During a normal app upgrade, leave the already-installed, identical workflow
+# untouched so that Finder can retain the user's existing Quick Action setting.
+# Running this command separately still performs a repair/reinstall.
+if $quiet && [[ ! -e "$old" ]] &&
+   /usr/bin/cmp -s "$source/Contents/Info.plist" "$dest/Contents/Info.plist" &&
+   /usr/bin/cmp -s "$source/Contents/document.wflow" "$dest/Contents/document.wflow"; then
+  echo 'Read in ọsịsọ is already installed and up to date; existing workflow left in place.'
+  exit 0
+fi
+mkdir -p "$backup"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 /usr/bin/ditto "$source" "$stage/$name"
