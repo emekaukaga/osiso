@@ -4,7 +4,7 @@
 
 ![ọsịsọ interface preview](assets/Preview.png)
 
-ọsịsọ is a research-informed reading application developed at AUSTERE Labs. It grew out of an interest in Rapid Serial Visual Presentation (RSVP) and inspiration from a speed-reading video, combined with an earlier PDF-to-audio tool I built during Harvard Kennedy School's Public Leadership Credential program to convert assigned readings into audiobooks.
+ọsịsọ is a research-informed reading application developed at AUSTERE Labs. It grew out of an interest in Rapid Serial Visual Presentation (RSVP) and inspiration from a speed-reading video, combined with an earlier ![PDF-to-audio tool](https://github.com/emekaukaga/pdf_to_mp3) I built during Harvard Kennedy School's Public Leadership Credential program to convert assigned readings into audiobooks.
 
 Rather than only accelerating visual reading or converting documents to speech, ọsịsọ combines both approaches in a single interface. Users can read silently, listen independently, or follow the text as narration advances through a document.
 
