@@ -17,7 +17,7 @@ Rather than only accelerating visual reading or converting documents to speech, 
 - **Document import:** PDF, DOCX, DOC, RTF and TXT, plus direct clipboard input.
 - **Navigation:** word-level progress and seeking, sentence navigation, keyboard shortcuts, automatic follow-along and remaining-reading-time estimates.
 - **Personalization:** dark, light and system appearance; adjustable text size and auto-follow timing; local session persistence.
-- **macOS integration:** Finder Quick Action, Open With support, native menus and local application installation.
+- **macOS integration:** Finder Quick Action ("Read with ọsịsọ"), Open With support, native menus and local application installation.
 
 ## Install on macOS
 
