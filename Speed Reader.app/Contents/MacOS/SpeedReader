@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+RES="$(CDPATH= cd -- "$(dirname -- "$0")/../Resources" && pwd)"
+exec /usr/bin/osascript -l JavaScript "$RES/host.js" "$RES/index.html" "$RES/AppIcon.icns"
