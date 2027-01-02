@@ -1,5 +1,12 @@
 # Speed Reader — Changelog
 
+## 0.2.0 — 2026-12-17
+- Added native text-to-speech with silent reading, Read + Listen, and Listen only modes; synchronized word callbacks, voice selection, independent audio rate and background narration while app remains open.
+- Added whole-document and remaining-text audio export to AIFF and M4A. MP3 is deferred.
+- Preserved existing session path and bundle identifier.
+- Retained clipboard fix, visual modes and navigation. Includes README, cumulative changelog and documentation.
+- Native compile, playback, and export are not yet verified on macOS. Browser interface tested with simulated native callbacks.
+
 ## 0.1.2 — 2026-12-17
 - Added standard macOS Edit menu (Undo, Cut, Copy, Paste, Select All).
 - Added direct Paste from Clipboard control and empty-clipboard feedback.
@@ -18,5 +25,5 @@
 - Original DMG did not launch for the user; superseded by 0.1.1.
 
 ## Planned (not shipped)
-- Text-to-speech, synchronized narration, voice selection, separate audio speed and audio export.
+- MP3 export, iPhone PWA/native app and optional cross-device position sync.
 - OCR for scanned PDFs, EPUB support and reading statistics.

@@ -1,4 +1,4 @@
-SPEED READER 0.1.2 — MAC LOCAL REBUILD
+Speed Reader 0.2.0 — MAC LOCAL REBUILD
 
 1. Extract the ZIP. Keep all files in the extracted folder.
 2. Open Terminal, type bash followed by a space, drag Install Speed Reader.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
@@ -8,6 +8,10 @@ SPEED READER 0.1.2 — MAC LOCAL REBUILD
 
 This is a development build, not Apple-notarized. No global security settings need to be changed. The Swift host is supplied as source; compilation and macOS launch have not been verified on an actual Mac by the author. The included index.html is the updated reading interface, and can be opened separately for a paste-text-only fallback if desired.
 
-Paste fix: the app now has an Edit menu with Command-V support, and the Paste dialog includes a Paste from Clipboard button that reads text directly from macOS. Click Open text to load the pasted document. Audio is not included in this release.
+Clipboard: the app now has an Edit menu with Command-V support, and the Paste dialog includes a Paste from Clipboard button that reads text directly from macOS. Click Open text to load the pasted document. Audio is available in the playback bar; choose Read + Listen or Listen only, then press Play. Use Audio settings for voices and export.
 
 Included documentation: CHANGELOG.md (cumulative release history), DOCUMENTATION.md (user and technical guide).
+
+The application retains the existing Speed Reader session path and bundle identifier. This preserves existing saved data; opening a new document intentionally replaces the current saved session. The previous bundle is backed up outside Applications.
+
+Release validation: browser UI tested with a simulated native bridge; Swift syntax, shell syntax and plist structure checked on Linux. Native compilation, narration and audio export require testing on macOS. No DMG is supplied in this build; the same local compilation approach that worked for 0.1.1 is used.

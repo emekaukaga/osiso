@@ -1,8 +1,8 @@
 # Speed Reader — Documentation
-Version 0.1.2 | 2026-12-17 | Development preview
+Version 0.2.0 | 2026-12-17 | Development preview
 
 ## Requirements and distribution
-macOS with Apple Command Line Tools (Swift compiler and Cocoa, WebKit and PDFKit SDKs). The local build targets the architecture of the Mac running the installer. No minimum macOS version has been independently verified. The package is not Apple-notarized; the installer signs the built application locally. See README.txt for setup and diagnostics.
+macOS with Apple Command Line Tools (Swift compiler and Cocoa, WebKit, PDFKit and AVFoundation SDKs). The local build targets the architecture of the Mac running the installer. No minimum macOS version has been independently verified. The package is not Apple-notarized; the installer signs the built application locally. See README.txt for setup and diagnostics.
 
 ## Getting started
 1. Open Speed Reader from Applications (or ~/Applications if installed there).
@@ -42,7 +42,13 @@ macOS with Apple Command Line Tools (Swift compiler and Cocoa, WebKit and PDFKit
 - The reader operates locally without a required network service. The browser-only index.html fallback supports plain text and pasted text, not native PDF/Word conversion.
 
 ## Limitations and testing
-- Audio playback and export, OCR and EPUB are not implemented.
+- OCR, EPUB and MP3 export are not implemented. AIFF and M4A export are included.
 - Complex PDFs (columns, tables, unusual reading order) may extract imperfectly. Formatting and illustrations are not preserved in the reflowed reader.
-- The author has not verified the 0.1.2 native clipboard, compilation or launch on actual macOS. The user confirmed the preceding 0.1.1 repair installation worked. This documentation-only repackaging does not modify the application code.
+- The user confirmed the 0.1.1 repair installation worked. The new release has been tested in a browser with a simulated native bridge; actual Mac compilation, narration and file export are unverified.
 - For troubleshooting run Diagnose Launch.command; compilation logs are at ~/Library/Logs/SpeedReader-install.log.
+
+## Audio playback and export
+Use the audio toggle in the playback bar or the mode selector: Silent, Read + Listen or Listen only. Press Play to start at the current word. Narration owns the playback clock while enabled; visual WPM remains saved but is disabled in audio mode. The rate multiplier (0.5×–2.5×) is relative to the native speech rate; exact spoken WPM varies by voice and content. Use Audio settings to select an installed voice and export all or remaining text as AIFF/M4A. Narration uses AVSpeechSynthesizer word-range callbacks; seeking or changing voice/rate restarts at the selected word. Some punctuation, abbreviations or pronunciation boundaries may not map one-to-one. Background listening continues while another app is active, but not when the reader quits. Installed voices may need to be downloaded using macOS settings before offline use. Export uses macOS say and afconvert; voice availability and rate mapping may differ from live narration. Audio is generated locally. Keep the app open until export completes.
+
+## Roadmap
+Future: MP3 export, OCR, EPUB, iPhone installable PWA or native app without iTunes, optional cross-device progress. No iPhone build is included.
