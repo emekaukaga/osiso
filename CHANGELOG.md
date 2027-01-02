@@ -1,0 +1,22 @@
+# Speed Reader — Changelog
+
+## 0.1.2 — 2026-12-17
+- Added standard macOS Edit menu (Undo, Cut, Copy, Paste, Select All).
+- Added direct Paste from Clipboard control and empty-clipboard feedback.
+- Retained the existing reader, import options and session storage.
+- Documented distribution includes README, changelog and user/technical guide; application code is unchanged from the original 0.1.2 release.
+- Native clipboard behavior and installation of this release have not been verified on a Mac by the author.
+
+## 0.1.1 — 2026-12-17
+- Replaced the original automation launcher with a native Swift host compiled locally on macOS.
+- Added installation and launch diagnostics.
+- User confirmed that the repair installation opened successfully.
+
+## 0.1.0 — 2026-12-17
+- Initial desktop preview: fixed focal-letter RSVP reader, adjustable WPM, synchronized reflowed text, word seeking, progress slider, three visual modes, appearance settings and saved session.
+- Native imports for PDF, Word, RTF and plain text.
+- Original DMG did not launch for the user; superseded by 0.1.1.
+
+## Planned (not shipped)
+- Text-to-speech, synchronized narration, voice selection, separate audio speed and audio export.
+- OCR for scanned PDFs, EPUB support and reading statistics.
