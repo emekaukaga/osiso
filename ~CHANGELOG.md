@@ -1,5 +1,12 @@
 # ọsịsọ — Changelog
 
+## 0.2.4 — 2026-12-18
+- Add native Finder copyright metadata: © 2026 CKU. All rights reserved.
+- Preserve the single-operation installation: the main installer automatically invokes the Finder Quick Action installer. Routine updates leave identical installed workflows in place to help retain Finder enablement; separate repair remains available.
+- User confirmed v0.2.3 Read in ọsịsọ works for Word, PDF and TXT after enabling it in Quick Actions > Customize.
+- Keep the reader, audio, icon, workflow and session storage unchanged. Include the tilde-prefixed release documents.
+- Metadata, ZIP contents and simulated installer upgrade/repair paths checked on Linux. Native Finder display and enablement preservation remain to be verified on macOS.
+
 ## 0.2.3 — 2026-12-17
 - Rename Finder action to Read in ọsịsọ. Add native Quick Action presentation and icon metadata so it is intended to appear in Finder’s Quick Actions submenu, subject to macOS settings.
 - Fix hard-coded path lookup: record the actual installation path, verify candidate application identity and fall back to Launch Services bundle-identifier lookup. Report the macOS error if launch fails.
