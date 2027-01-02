@@ -1,5 +1,11 @@
 # ọsịsọ — Changelog
 
+## 0.2.3 — 2026-12-17
+- Rename Finder action to Read in ọsịsọ. Add native Quick Action presentation and icon metadata so it is intended to appear in Finder’s Quick Actions submenu, subject to macOS settings.
+- Fix hard-coded path lookup: record the actual installation path, verify candidate application identity and fall back to Launch Services bundle-identifier lookup. Report the macOS error if launch fails.
+- Back up the old Open in ọsịsọ workflow and include a separate Quick Action repair installer. No changes to reader, audio, icon or reading-session storage.
+- Workflow plist, shell scripts and launch routing validated with simulated macOS commands; Finder placement and native launch still require macOS verification.
+
 ## 0.2.2 — 2026-12-17
 - Replaced the legacy AppIcon.icns with the new lowercase ọsịsọ wordmark: dark rounded-square background, white outer letters and red central ị with both diacritics. Includes the PNG master.
 - Standardized documentation filenames to ~README.txt, ~CHANGELOG.md and ~DOCUMENTATION.md in the release folder and installed app resources.

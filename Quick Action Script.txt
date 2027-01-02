@@ -1,12 +1,35 @@
 #!/bin/bash
-app="/Applications/ọsịsọ.app"
-[[ -d "$app" ]] || app="$HOME/Applications/ọsịsọ.app"
-if [[ ! -d "$app" ]]; then echo 'ọsịsọ is not installed.' >&2; exit 1; fi
-if [[ "$#" -ne 1 ]]; then echo 'Select one document at a time.' >&2; exit 1; fi
-for file in "$@"; do
-  [[ -f "$file" ]] || { echo 'Select a readable document.' >&2; exit 1; }
-  case "${file##*.}" in
-    [pP][dD][fF]|[dD][oO][cC]|[dD][oO][cC][xX]|[tT][xX][tT]|[rR][tT][fF]) /usr/bin/open -a "$app" "$file" ;;
-    *) echo 'Choose a PDF, Word, RTF or TXT file.' >&2; exit 1 ;;
-  esac
+# Automator passes the Finder selection as separate arguments.
+if [[ "$#" -ne 1 ]]; then
+  echo 'Select one document to read in ọsịsọ.' >&2
+  exit 1
+fi
+file="$1"
+if [[ ! -f "$file" || ! -r "$file" ]]; then
+  echo 'The selected document is not readable.' >&2
+  exit 1
+fi
+case "${file##*.}" in
+  [pP][dD][fF]|[dD][oO][cC]|[dD][oO][cC][xX]|[tT][xX][tT]|[rR][tT][fF]) ;;
+  *) echo 'Choose a PDF, Word, RTF or TXT file.' >&2; exit 1 ;;
+esac
+
+# Prefer the exact installation path recorded by the installer. The app may have
+# been moved or installed in a user Applications folder; do not require either.
+state="$HOME/Library/Application Support/Speed Reader/installed-app-path.txt"
+app=""
+if [[ -r "$state" ]]; then IFS= read -r app < "$state" || true; fi
+for candidate in "$app" "/Applications/ọsịsọ.app" "$HOME/Applications/ọsịsọ.app"; do
+  [[ -n "$candidate" && -f "$candidate/Contents/Info.plist" ]] || continue
+  id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$candidate/Contents/Info.plist" 2>/dev/null) || continue
+  [[ "$id" == "com.speedreader.desktop" ]] || continue
+  if /usr/bin/open -a "$candidate" "$file"; then exit 0; fi
 done
+
+# Launch Services resolves the app by its stable bundle identifier, even if
+# the user moves or renames the bundle. Preserve the original system error.
+if result=$(/usr/bin/open -b com.speedreader.desktop "$file" 2>&1); then
+  exit 0
+fi
+printf 'Could not open the selected document in ọsịsọ. Launch ọsịsọ manually once, then retry, or run Install ọsịsọ.command. macOS reports: %s\n' "$result" >&2
+exit 1

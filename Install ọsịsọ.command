@@ -45,24 +45,16 @@ for old in '/Applications/Speed Reader.app' "$HOME/Applications/Speed Reader.app
     mv "$old" "$backup/${old##*/}-$tag.app" || echo "Could not retire $old; remove the old copy manually if desired."
   fi
 done
-services="$HOME/Library/Services"
-mkdir -p "$services"
-workflow="$services/Open in ọsịsọ.workflow"
-if [[ -e "$workflow" ]]; then mv "$workflow" "$backup/Open in ọsịsọ.workflow"; fi
-/usr/bin/ditto 'Open in ọsịsọ.workflow' "$workflow"
-# Embed the actual install location in the action; shell-quote it safely.
-quoted_dest=$(printf '%q' "$dest")
-command=$( { printf '#!/bin/bash\napp=%s\n' "$quoted_dest"; tail -n +4 "Quick Action Script.txt"; } )
-/usr/bin/plutil -replace actions.0.action.ActionParameters.COMMAND_STRING -string "$command" "$workflow/Contents/document.wflow" || echo "Using the default application lookup in the Quick Action."
-# Register the bundle's document associations without changing default file handlers.
-lsreg='/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
+# Register the installed app and retain its actual path for the workflow.
 [[ ! -x "$lsreg" ]] || "$lsreg" -f "$dest" || true
-# Refresh the user Services registry when the system utility is available.
-pbs=/System/Library/CoreServices/pbs
-[[ ! -x "$pbs" ]] || "$pbs" -update >/dev/null 2>&1 || true
+state="$HOME/Library/Application Support/Speed Reader/installed-app-path.txt"
+mkdir -p "$(dirname "$state")"
+printf '%s\n' "$dest" > "$state"
+# Install the Finder Quick Action; retire the old service safely.
+if ! /bin/bash "./Install Read in ọsịsọ Quick Action.command" --no-prompt; then
+  echo "The app installed, but Quick Action setup failed. Run the separate Quick Action installer again."
+fi
 echo "Installed: $dest"
-echo "Finder Quick Action installed at: $workflow"
-echo "If absent in Finder, enable it via Quick Actions > Customize or log out and back in."
 /usr/bin/open "$dest"
 echo "If the app does not launch, run the Diagnose Launch.command file."
 read -r -p 'Press Return to close. ' _ || true
