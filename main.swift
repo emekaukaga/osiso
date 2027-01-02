@@ -27,6 +27,15 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         let open = NSMenuItem(title: "Open Document…", action: #selector(chooseDocument), keyEquivalent: "o")
         open.target = self; sub.addItem(open); sub.addItem(.separator())
         sub.addItem(NSMenuItem(title: "Quit Speed Reader", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        // Route editing commands to the focused WebKit text editor via the responder chain.
+        let editRoot = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+        let edit = NSMenu(title: "Edit")
+        for (title, selector, key) in [("Undo", "undo:", "z"), ("Cut", "cut:", "x"), ("Copy", "copy:", "c"), ("Paste", "paste:", "v"), ("Select All", "selectAll:", "a")] {
+            let item = NSMenuItem(title: title, action: NSSelectorFromString(selector), keyEquivalent: key)
+            item.keyEquivalentModifierMask = [.command]
+            edit.addItem(item)
+        }
+        editRoot.submenu = edit; menu.addItem(editRoot)
         NSApplication.shared.mainMenu = menu
         window.center(); window.makeKeyAndOrderFront(nil)
         NSApplication.shared.activate(ignoringOtherApps: true)
@@ -51,6 +60,12 @@ final class Reader: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         guard let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
         switch action {
         case "import": chooseDocument()
+        case "clipboard":
+            if let text = NSPasteboard.general.string(forType: .string), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                send("nativeClipboard", ["text": text])
+            } else {
+                send("nativeClipboard", ["error": "No text found on the clipboard. Copy some text first."])
+            }
         case "save": if let data = body["data"] as? String { do { try data.write(to: sessionURL, atomically: true, encoding: .utf8) } catch { NSLog("Save: %@", error.localizedDescription) } }
         case "restore": if let data = try? Data(contentsOf: sessionURL), let obj = try? JSONSerialization.jsonObject(with: data) { send("nativeRestore", obj) }
         default: break
