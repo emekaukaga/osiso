@@ -1,5 +1,10 @@
 # ọsịsọ — Changelog
 
+## 0.2.2 — 2026-12-17
+- Replaced the legacy AppIcon.icns with the new lowercase ọsịsọ wordmark: dark rounded-square background, white outer letters and red central ị with both diacritics. Includes the PNG master.
+- Standardized documentation filenames to ~README.txt, ~CHANGELOG.md and ~DOCUMENTATION.md in the release folder and installed app resources.
+- No changes to the reading engine, audio, Quick Action, or session storage. Icon and packaging validated on Linux; native installation/Dock refresh remain unverified.
+
 ## 0.2.1 — 2026-12-17
 - Renamed the application to ọsịsọ (lowercase and diacritics preserved).
 - Added Finder Quick Action Open in ọsịsọ, plus Open With document association (not the default handler).
