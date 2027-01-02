@@ -18,7 +18,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/ọsịsọ.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/Info.plist"
-cp index.html AppIcon.icns README.txt CHANGELOG.md DOCUMENTATION.md "$app/Contents/Resources/"
+cp index.html AppIcon.icns README.txt CHANGELOG.md DOCUMENTATION.md "Quick Action Script.txt" "$app/Contents/Resources/"
 echo 'Compiling native macOS application…'
 /usr/bin/xcrun swiftc -swift-version 5 -O -framework Cocoa -framework WebKit -framework PDFKit -framework AVFoundation main.swift -o "$app/Contents/MacOS/SpeedReader"
 /usr/bin/codesign --force --sign - "$app"
@@ -36,10 +36,13 @@ if ! /usr/bin/ditto "$app" "$dest"; then
   exit 1
 fi
 # Retire the old app only after the new signed bundle has been installed.
-for old in '/Applications/Speed Reader.app' "$HOME/Applications/Speed Reader.app"; do
+lsreg='/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
+for old in '/Applications/Speed Reader.app' "$HOME/Applications/Speed Reader.app" '/Applications/ọsịsọ.app' "$HOME/Applications/ọsịsọ.app"; do
+  [[ "$old" != "$dest" ]] || continue
   if [[ -d "$old" && -w "$(dirname "$old")" ]]; then
     tag=system; [[ "$old" == "$HOME/"* ]] && tag=user
-    mv "$old" "$backup/Speed Reader-$tag.app" || echo "Could not retire $old; remove the old copy manually if desired."
+    [[ ! -x "$lsreg" ]] || "$lsreg" -u "$old" || true
+    mv "$old" "$backup/${old##*/}-$tag.app" || echo "Could not retire $old; remove the old copy manually if desired."
   fi
 done
 services="$HOME/Library/Services"
@@ -47,9 +50,16 @@ mkdir -p "$services"
 workflow="$services/Open in ọsịsọ.workflow"
 if [[ -e "$workflow" ]]; then mv "$workflow" "$backup/Open in ọsịsọ.workflow"; fi
 /usr/bin/ditto 'Open in ọsịsọ.workflow' "$workflow"
+# Embed the actual install location in the action; shell-quote it safely.
+quoted_dest=$(printf '%q' "$dest")
+command=$( { printf '#!/bin/bash\napp=%s\n' "$quoted_dest"; tail -n +4 "Quick Action Script.txt"; } )
+/usr/bin/plutil -replace actions.0.action.ActionParameters.COMMAND_STRING -string "$command" "$workflow/Contents/document.wflow" || echo "Using the default application lookup in the Quick Action."
 # Register the bundle's document associations without changing default file handlers.
 lsreg='/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
 [[ ! -x "$lsreg" ]] || "$lsreg" -f "$dest" || true
+# Refresh the user Services registry when the system utility is available.
+pbs=/System/Library/CoreServices/pbs
+[[ ! -x "$pbs" ]] || "$pbs" -update >/dev/null 2>&1 || true
 echo "Installed: $dest"
 echo "Finder Quick Action installed at: $workflow"
 echo "If absent in Finder, enable it via Quick Actions > Customize or log out and back in."

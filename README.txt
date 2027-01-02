@@ -1,4 +1,4 @@
-ọsịsọ 0.2.0 — MAC LOCAL REBUILD
+ọsịsọ 0.2.1 — MAC LOCAL REBUILD
 
 1. Extract the ZIP. Keep all files in the extracted folder.
 2. Open Terminal, type bash followed by a space, drag Install ọsịsọ.command into Terminal, and press Return. Alternatively, open the .command file from Finder if macOS allows it.
